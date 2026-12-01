@@ -7,7 +7,7 @@
 public class Hanoi {
     public static void main(String[] args) {
         // Change the disk count to test a different tower.
-        hanoi(1, 'A', 'C', 'B');
+        hanoi(3, 'A', 'C', 'B');
     }
 
     /**
@@ -18,7 +18,18 @@ public class Hanoi {
      * The three peg labels are distinct.
      */
     public static void hanoi(int disks, char from, char to, char spare) {
+
         // TODO: Complete this method.
+        if (disks > 0){
+            if(disks == 1){
+                move('A', 'C');
+            }
+            else{
+                hanoi(disks-1, from, to, spare);
+                move(from, to);
+                hanoi(disks-1, from, to, spare); 
+            }
+        }
     }
 
     private static void move(char from, char to) {
